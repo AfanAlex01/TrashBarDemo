@@ -17,7 +17,7 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QLabel, QProgressBar, QSizePolicy,
     QWidget)
-from . import resourses_rc
+import resourses_rc
 
 class Ui_Form(object):
     def setupUi(self, Form):

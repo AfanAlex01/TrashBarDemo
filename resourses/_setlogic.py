@@ -1,4 +1,3 @@
-import sys
 import os
 import json
 
@@ -49,7 +48,6 @@ def get_size():
 
     with open("resourses/TrashData.json", "w") as file:
         json.dump(data, file, indent=4)
-
 
 get_size()
 

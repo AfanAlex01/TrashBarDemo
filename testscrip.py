@@ -127,21 +127,21 @@
 #         self.click_timer.stop()
 
 
-from PySide6.QtWidgets import QApplication, QWidget
-from PySide6.QtCore import Qt
+# from PySide6.QtWidgets import QApplication, QWidget
+# from PySide6.QtCore import Qt
 
-app = QApplication()
+# app = QApplication()
 
-class ClickableWidget(QWidget):
-    def mousePressEvent(self, event):
-        if event.button() == Qt.LeftButton:
-            print("Left click detected!")
-        elif event.button() == Qt.RightButton:
-            print("Right click detected!")
-        super().mousePressEvent(event)
+# class ClickableWidget(QWidget):
+#     def mousePressEvent(self, event):
+#         if event.button() == Qt.LeftButton:
+#             print("Left click detected!")
+#         elif event.button() == Qt.RightButton:
+#             print("Right click detected!")
+#         super().mousePressEvent(event)
 
-widget = ClickableWidget()
-widget.resize(300, 200)
-widget.show()
+# widget = ClickableWidget()
+# widget.resize(300, 200)
+# widget.show()
 
-app.exec()
+# app.exec()
