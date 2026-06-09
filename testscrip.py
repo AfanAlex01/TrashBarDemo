@@ -31,42 +31,42 @@
 
 
 
-# import sys
-# from PySide6.QtWidgets import QApplication, QWidget, QPushButton, QColorDialog, QVBoxLayout
-# from PySide6.QtGui import QColor
+import sys
+from PySide6.QtWidgets import QApplication, QWidget, QPushButton, QColorDialog, QVBoxLayout
+from PySide6.QtGui import QColor
 
-# class ColorPickerWidget(QWidget):
-#     def __init__(self):
-#         super().__init__()
+class ColorPickerWidget(QWidget):
+    def __init__(self):
+        super().__init__()
         
-#         self.color_button = QPushButton("Pick Color")
-#         self.color_button.clicked.connect(self.pick_color)
+        self.color_button = QPushButton("Pick Color")
+        self.color_button.clicked.connect(self.pick_color)
         
-#         # Set initial color
-#         self.current_color = QColor(255, 255, 255)  # White
-#         self.update_button_color()
+        # Set initial color
+        self.current_color = QColor(255, 255, 255)  # White
+        self.update_button_color()
         
-#         layout = QVBoxLayout()
-#         layout.addWidget(self.color_button)
-#         self.setLayout(layout)
+        layout = QVBoxLayout()
+        layout.addWidget(self.color_button)
+        self.setLayout(layout)
     
-#     def pick_color(self):
-#         color = QColorDialog.getColor(self.current_color, self, "Select Color")
-#         if color.isValid():
-#             self.current_color = color
-#             self.update_button_color()
-#             print(f"Selected color: {color.name()}")
+    def pick_color(self):
+        color = QColorDialog.getColor(self.current_color, self, "Select Color")
+        if color.isValid():
+            self.current_color = color
+            self.update_button_color()
+            print(f"Selected color: {color.name()}")
     
-#     def update_button_color(self):
-#         self.color_button.setStyleSheet(
-#             f"background-color: {self.current_color.name()};"
-#         )
+    def update_button_color(self):
+        self.color_button.setStyleSheet(
+            f"background-color: {self.current_color.name()};"
+        )
 
-# if __name__ == "__main__":
-#     app = QApplication(sys.argv)
-#     widget = ColorPickerWidget()
-#     widget.show()
-#     sys.exit(app.exec())
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    widget = ColorPickerWidget()
+    widget.show()
+    sys.exit(app.exec())
 
 
 # import os
@@ -145,3 +145,52 @@
 # widget.show()
 
 # app.exec()
+
+
+
+# import sys
+# from PySide6.QtCore import Qt
+# from PySide6.QtWidgets import QApplication, QMainWindow, QSlider, QVBoxLayout, QWidget, QLabel
+
+# class MainWindow(QMainWindow):
+#     def __init__(self):
+#         super().__init__()
+#         # ... setup layout with self.slider = QSlider(Qt.Horizontal) ...
+#         self.slider.setRange(0, 100)
+#         self.slider.valueChanged.connect(self.update_label)
+#         # ... rest of setup ...
+
+#     def update_label(self, value):
+#         self.label.setText(f"Value: {value}")
+# # ... app execution ...
+
+
+
+# from PySide6.QtWidgets import QApplication, QWidget, QLineEdit, QPushButton, QVBoxLayout
+# import sys
+
+# class MainWindow(QWidget):
+#     def __init__(self):
+#         super().__init__()
+#         layout = QVBoxLayout(self)
+
+#         # Create the QLineEdit input field
+#         self.input_field = QLineEdit(self)
+#         self.input_field.setPlaceholderText("Type something here...")
+        
+#         # Create a button to submit data
+#         btn = QPushButton("Read Input", self)
+#         btn.clicked.connect(self.handle_click)
+
+#         layout.addWidget(self.input_field)
+#         layout.addWidget(btn)
+
+#     def handle_click(self):
+#         # Read the text string from the field
+#         user_input = self.input_field.text()
+#         print(f"User entered: {user_input}")
+
+# app = QApplication(sys.argv)
+# window = MainWindow()
+# window.show()
+# sys.exit(app.exec())

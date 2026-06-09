@@ -3,7 +3,7 @@ import json
 
 def get_size():
 
-    path = r"C:\$Recycle.Bin" #TODO: add OS detector
+    path = r"C:\$Recycle.Bin" #add OS detector
 
     total_size = 0
     txt_size = 0

@@ -19,18 +19,25 @@ class TrashWidget(QMainWindow):
         self.ui.setupUi(self)
 
         self.updateget()
+
         
         
     def updateget(self):
-        
         get_size()
 
-        with open("resourses/TrashData.json", "r") as file:
+        with open("resourses/trashData.json", "r") as file:
 
             data = json.load(file)
 
             self.ui.progressBar.setMaximum(data["maxsize"])
             self.ui.progressBar.setValue(data["currentsize"])
+
+            if not data["cachcolor"]:
+                self.ui.progressBar.setStyleSheet("""QProgressBar::chunk {background-color:;}""")
+            else:
+                self.ui.progressBar.setStyleSheet(f"""QProgressBar::chunk {{background-color: {data["cachcolor"]} ;}}""")
+
+
 
     
     def mousePressEvent(self, event):
