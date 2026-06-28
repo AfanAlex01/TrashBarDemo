@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-## Form generated from reading UI file 'MainTrashWidget.ui'
+## Form generated from reading UI file 'TrashWidget.ui'
 ##
 ## Created by: Qt User Interface Compiler version 6.11.1
 ##
@@ -17,7 +17,7 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QApplication, QLabel, QProgressBar, QSizePolicy,
     QWidget)
-import resourses_rc
+from . import resourses_rc
 
 class Ui_Form(object):
     def setupUi(self, Form):
@@ -25,9 +25,11 @@ class Ui_Form(object):
             Form.setObjectName(u"Form")
         Form.setWindowModality(Qt.WindowModality.NonModal)
         Form.resize(150, 150)
+        Form.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.label = QLabel(Form)
         self.label.setObjectName(u"label")
         self.label.setGeometry(QRect(0, 0, 150, 150))
+        self.label.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.label.setPixmap(QPixmap(u":/image/image.png"))
         self.label.setScaledContents(True)
         self.progressBar = QProgressBar(Form)

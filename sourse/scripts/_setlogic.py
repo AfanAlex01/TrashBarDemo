@@ -1,6 +1,30 @@
 import os
 import json
 
+
+def get_size2():
+    path = r"C:\$Recycle.Bin"
+
+    total_size = 0
+
+    for root, _, files in os.walk(path):
+        for file in files:
+            if file.startswith("$R"):
+
+                file_path = os.path.join(root, file)
+                file_size = os.path.getsize(file_path)
+                total_size += file_size
+
+    with open("sourse/TrashData.json", 'r') as file:
+        data = json.load(file)
+        
+    data['currentsize'] = total_size
+
+    with open("sourse/TrashData.json", "w") as file:
+        json.dump(data, file, indent=4)
+
+
+
 def get_size():
 
     path = r"C:\$Recycle.Bin" #add OS detector
@@ -14,10 +38,9 @@ def get_size():
 
     for root, _, files in os.walk(path):
         for file in files:
-
             if file.startswith("$R"):
+
                 file_path = os.path.join(root, file)
-                
                 file_size = os.path.getsize(file_path)
                 total_size += file_size
                     
@@ -36,7 +59,7 @@ def get_size():
                     oth_size += file_size
                         
     
-    with open("resourses/TrashData.json", 'r') as file:
+    with open("sourse/TrashData.json", 'r') as file:
         data = json.load(file)
         
     data['currentsize'] = total_size
@@ -46,10 +69,8 @@ def get_size():
     data['syssize'] = sys_size
     data['othsize'] = oth_size
 
-    with open("resourses/TrashData.json", "w") as file:
+    with open("sourse/TrashData.json", "w") as file:
         json.dump(data, file, indent=4)
-
-get_size()
 
 
 

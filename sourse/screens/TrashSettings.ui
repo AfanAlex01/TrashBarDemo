@@ -41,6 +41,9 @@
       <height>300</height>
      </rect>
     </property>
+    <property name="contextMenuPolicy">
+     <enum>Qt::ContextMenuPolicy::ActionsContextMenu</enum>
+    </property>
     <property name="tabPosition">
      <enum>QTabWidget::TabPosition::North</enum>
     </property>
@@ -80,7 +83,7 @@
        <string>Audio/Video</string>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton_2">
+     <widget class="QPushButton" name="resetButton">
       <property name="enabled">
        <bool>true</bool>
       </property>
@@ -96,7 +99,7 @@
        <string>Reset</string>
       </property>
      </widget>
-     <widget class="QProgressBar" name="progressBar_2">
+     <widget class="QProgressBar" name="DocumentsBar">
       <property name="geometry">
        <rect>
         <x>300</x>
@@ -114,7 +117,7 @@
        <number>24</number>
       </property>
      </widget>
-     <widget class="QPushButton" name="pushButton">
+     <widget class="QPushButton" name="editButton">
       <property name="enabled">
        <bool>true</bool>
       </property>
@@ -130,7 +133,7 @@
        <string>Apply</string>
       </property>
      </widget>
-     <widget class="QProgressBar" name="progressBar_5">
+     <widget class="QProgressBar" name="SystemBar">
       <property name="geometry">
        <rect>
         <x>300</x>
@@ -151,27 +154,43 @@
      <widget class="QWidget" name="horizontalLayoutWidget">
       <property name="geometry">
        <rect>
-        <x>217</x>
+        <x>20</x>
         <y>210</y>
-        <width>171</width>
+        <width>181</width>
         <height>41</height>
        </rect>
       </property>
       <layout class="QHBoxLayout" name="horizontalLayout_2">
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
        <item>
-        <widget class="QLabel" name="label_9">
+        <widget class="QLabel" name="label_currentSize">
+         <property name="layoutDirection">
+          <enum>Qt::LayoutDirection::RightToLeft</enum>
+         </property>
          <property name="text">
-          <string>56565 of</string>
+          <string>56565</string>
          </property>
         </widget>
        </item>
        <item>
-        <widget class="QLineEdit" name="lineEdit_3">
+        <widget class="QLabel" name="label_8">
+         <property name="text">
+          <string>B out of</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLineEdit" name="lineEdit_maxSize">
          <property name="enabled">
           <bool>true</bool>
          </property>
          <property name="acceptDrops">
           <bool>true</bool>
+         </property>
+         <property name="layoutDirection">
+          <enum>Qt::LayoutDirection::RightToLeft</enum>
          </property>
          <property name="inputMask">
           <string/>
@@ -179,8 +198,14 @@
          <property name="text">
           <string>2586200</string>
          </property>
+         <property name="maxLength">
+          <number>32767</number>
+         </property>
          <property name="frame">
           <bool>false</bool>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
          </property>
          <property name="dragEnabled">
           <bool>false</bool>
@@ -193,9 +218,16 @@
          </property>
         </widget>
        </item>
+       <item>
+        <widget class="QLabel" name="label_13">
+         <property name="text">
+          <string>B</string>
+         </property>
+        </widget>
+       </item>
       </layout>
      </widget>
-     <widget class="QProgressBar" name="progressBar_4">
+     <widget class="QProgressBar" name="MediaBar">
       <property name="geometry">
        <rect>
         <x>300</x>
@@ -213,7 +245,10 @@
        <number>24</number>
       </property>
      </widget>
-     <widget class="QProgressBar" name="progressBar_3">
+     <widget class="QProgressBar" name="ImagesBar">
+      <property name="enabled">
+       <bool>true</bool>
+      </property>
       <property name="geometry">
        <rect>
         <x>300</x>
@@ -231,7 +266,10 @@
        <number>24</number>
       </property>
      </widget>
-     <widget class="QProgressBar" name="progressBar">
+     <widget class="QProgressBar" name="TrashBar">
+      <property name="enabled">
+       <bool>true</bool>
+      </property>
       <property name="geometry">
        <rect>
         <x>30</x>
@@ -273,7 +311,7 @@
        <string>Other</string>
       </property>
      </widget>
-     <widget class="QProgressBar" name="progressBar_6">
+     <widget class="QProgressBar" name="OtherBar">
       <property name="geometry">
        <rect>
         <x>300</x>
@@ -304,7 +342,7 @@
        <string>Images</string>
       </property>
      </widget>
-     <widget class="QLabel" name="label_6">
+     <widget class="QLabel" name="img">
       <property name="geometry">
        <rect>
         <x>10</x>
